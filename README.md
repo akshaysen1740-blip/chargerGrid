@@ -2,9 +2,7 @@
 
 **An EV charging network backend, built to learn BullMQ, RabbitMQ and Kafka through one real-world system.**
 
-Each broker in this project does the job it is actually best at. By the end you should be able
-to answer the interview question *"Kafka vs RabbitMQ vs a job queue, when would you use which?"*
-from experience, not from a blog post.
+Each broker in this project does the job it is actually best at.
 
 ---
 
