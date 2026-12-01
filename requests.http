@@ -1,0 +1,29 @@
+### Stations
+GET http://localhost:3000/stations
+
+### Start a session
+POST http://localhost:3000/sessions
+Content-Type: application/json
+
+{ "stationId": "PUN-01", "userEmail": "you@example.com" }
+
+### Get a session (paste id)
+GET http://localhost:3000/sessions/REPLACE_ME
+
+### Stop a session
+POST http://localhost:3000/sessions/REPLACE_ME/stop
+
+### Recent sessions
+GET http://localhost:3000/sessions
+
+### Broadcast to Pune
+POST http://localhost:3000/stations/broadcast
+Content-Type: application/json
+
+{ "city": "pune", "message": "Firmware update tonight" }
+
+### Broadcast to everyone
+POST http://localhost:3000/stations/broadcast
+Content-Type: application/json
+
+{ "message": "Network maintenance at 2 AM" }

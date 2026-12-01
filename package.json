@@ -1,0 +1,35 @@
+{
+  "name": "chargegrid",
+  "version": "0.1.0",
+  "description": "EV charging network backend to learn BullMQ, RabbitMQ and Kafka with one real-world system",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "setup": "node scripts/setup.js",
+    "api": "node --watch services/api/index.js",
+    "station": "node --watch services/station-simulator/index.js",
+    "metering": "node --watch services/metering/index.js",
+    "analytics": "node --watch services/analytics/index.js",
+    "analytics:replay": "REPLAY=true node services/analytics/index.js",
+    "worker": "node --watch services/worker/index.js",
+    "dev": "concurrently -k -n api,station,metering,analytics,worker -c blue,yellow,green,magenta,cyan \"npm:api\" \"npm:station\" \"npm:metering\" \"npm:analytics\" \"npm:worker\""
+  },
+  "dependencies": {
+    "@bull-board/api": "6.21.3",
+    "@bull-board/express": "6.21.3",
+    "amqplib": "0.10.5",
+    "bullmq": "5.81.5",
+    "dotenv": "16.4.7",
+    "express": "4.22.3",
+    "kafkajs": "2.2.4",
+    "pg": "8.13.1"
+  },
+  "devDependencies": {
+    "concurrently": "9.1.2"
+  }
+}
